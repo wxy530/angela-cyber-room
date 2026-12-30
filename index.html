@@ -224,6 +224,7 @@ body.night .room{background:radial-gradient(900px 620px at 50% 22%,rgba(96,48,19
   box-shadow:0 10px 24px rgba(0,0,0,.55),0 0 22px color-mix(in srgb,var(--accent) 30%,transparent),inset 0 0 0 2px rgba(255,255,255,.25)}
 .room.flat .poster-halo,.room.flat .poster-floor{opacity:.22}
 .room.flat .poster-gloss{animation:none;opacity:0}
+.room.paused .poster-rig,.room.paused .poster-gloss{animation-play-state:paused}
 @media(max-width:1120px){.layout{grid-template-columns:1fr 1fr}.stage-card{grid-column:1/-1;order:-1}}
 @media(max-width:680px){.layout{grid-template-columns:1fr}.room{height:560px}.stage-card{min-height:560px}}
 </style>
@@ -746,6 +747,7 @@ $("#motionBtn").addEventListener("click",()=>{
   CH.on=!CH.on;
   $("#motionBtn").textContent=CH.on?"▶️ 动态开启":"⏸️ 动态暂停";
   $("#motionBtn").classList.toggle("on",CH.on);
+  $("#room").classList.toggle("paused",!CH.on);
   if(CH.on){ motionLoop._prev=performance.now(); toast("动态效果已开启"); }
   else { drawChar(performance.now()); toast("已定格当前画面"); }
 });
